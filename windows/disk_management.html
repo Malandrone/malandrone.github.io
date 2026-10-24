@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Malandrone Knowledge Base</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="https://avatars.githubusercontent.com/u/58426936?s=60" type="image/png">
+</head>
+
+<body>
+
+    <h1 id="page-title">Windows Server Management</h1>
+
+    <!-- DISKPART -->
+    <br>
+    <div class="bold-text">1. Eliminare una partizione tramite CMD e DiskPart</div>
+
+    <div class="normal-text">
+        Aprire il Prompt dei comandi (CMD) come amministratore.
+        Avviare DiskPart, l'utility integrata in Windows per la gestione
+        di dischi, partizioni e volumi.
+    </div>
+
+    <div class="container">
+        <div class="sample" id="sample1">diskpart</div>
+        <button onclick="CopyCommand('sample1')">Copy</button>
+    </div>
+
+    <div class="normal-text">
+        Visualizzare l'elenco dei dischi collegati al sistema.
+        Individuare il disco corretto verificandone soprattutto la capacità.
+    </div>
+
+    <div class="container">
+        <div class="sample" id="sample2">list disk</div>
+        <button onclick="CopyCommand('sample2')">Copy</button>
+    </div>
+
+    <div class="normal-text">
+        Selezionare il disco che contiene la partizione da eliminare.
+        Sostituire NUMERO_DISCO con il numero effettivamente visualizzato
+        da list disk. Non inserire le parentesi angolari.
+    </div>
+
+    <div class="container">
+        <div class="sample" id="sample3">select disk NUMERO_DISCO</div>
+        <button onclick="CopyCommand('sample3')">Copy</button>
+    </div>
+
+    <div class="normal-text">
+        Visualizzare le partizioni presenti sul disco selezionato.
+        Annotare il numero della partizione da eliminare e verificare
+        che non contenga dati da conservare.
+    </div>
+
+    <div class="container">
+        <div class="sample" id="sample4">list partition</div>
+        <button onclick="CopyCommand('sample4')">Copy</button>
+    </div>
+
+    <div class="normal-text">
+        Selezionare la partizione da eliminare, sostituendo
+        NUMERO_PARTIZIONE con il numero corretto.
+    </div>
+
+    <div class="container">
+        <div class="sample" id="sample5">select partition NUMERO_PARTIZIONE</div>
+        <button onclick="CopyCommand('sample5')">Copy</button>
+    </div>
+
+    <div class="normal-text">
+        Eliminare la partizione selezionata.
+        L'opzione override forza la rimozione anche di alcune partizioni
+        protette che non possono essere eliminate con il comando standard.
+        L'operazione può rendere inaccessibili tutti i dati contenuti
+        nella partizione. Verificare nuovamente la selezione prima di
+        eseguire il comando.
+    </div>
+
+    <div class="container">
+        <div class="sample" id="sample6">delete partition override</div>
+        <button onclick="CopyCommand('sample6')">Copy</button>
+    </div>
+
+
+    <!-- GESTIONE DISCO -->
+    <br>
+    <div class="bold-text">2. Aprire Gestione disco di Windows</div>
+
+    <div class="normal-text">
+        Aprire la finestra Esegui con la combinazione WIN + R,
+        digitare il comando seguente e premere Invio.
+        In alternativa, cercare nel menu Start "Crea e formatta le
+        partizioni del disco rigido".
+        Gestione disco permette di visualizzare graficamente dischi,
+        volumi, partizioni e spazio non allocato.
+    </div>
+
+    <div class="container">
+        <div class="sample" id="sample7">diskmgmt.msc</div>
+        <button onclick="CopyCommand('sample7')">Copy</button>
+    </div>
+
+
+    <!-- UNIFICARE PARTIZIONI -->
+    <br>
+    <div class="bold-text">3. Unificare le partizioni J: e K:</div>
+
+    <div class="normal-text">
+        Per ottenere un unico volume a partire da due partizioni dello
+        stesso disco, è possibile eliminare una partizione e successivamente
+        estendere quella adiacente. La procedura seguente presuppone che
+        J: e K: appartengano allo stesso disco fisico.
+        <br><br>
+        <b>Attenzione:</b> eliminando K: verranno cancellati i riferimenti
+        al suo volume e i relativi dati diventeranno inaccessibili.
+        Copiare prima tutti i file da conservare su un'altra unità.
+        Selezionare il disco corretto nella rappresentazione grafica
+        di Gestione disco.
+    </div>
+
+    <div class="normal-text">
+        <b>Passaggio 1 - Eliminare il volume K:</b><br>
+        Fare clic con il tasto destro sul volume K: e selezionare
+        "Elimina volume". Confermare soltanto dopo aver verificato
+        il backup dei dati. Lo spazio occupato diventerà "Non allocato".
+    </div>
+
+    <div class="normal-text">
+        <b>Passaggio 2 - Verificare la posizione dello spazio non allocato:</b><br>
+        Per estendere J:, lo spazio non allocato deve trovarsi
+        immediatamente alla sua destra nella rappresentazione di Gestione
+        disco. Se lo spazio si trova altrove, Gestione disco potrebbe
+        non consentire l'estensione. In tal caso può essere necessario
+        un diverso intervento sulle partizioni.
+    </div>
+
+    <div class="normal-text">
+        <b>Passaggio 3 - Estendere il volume J:</b><br>
+        Fare clic con il tasto destro sul volume J: e selezionare
+        "Estendi volume". Nella procedura guidata, selezionare lo spazio
+        non allocato disponibile, mantenendo il valore massimo per
+        utilizzare tutto lo spazio proposto. Premere "Avanti" e poi
+        "Fine".
+        <br><br>
+        Se il volume è compatibile e la disposizione delle partizioni
+        lo consente, J: occuperà anche lo spazio liberato da K:.
+        L'operazione non equivale a un backup: i dati di K: non vengono
+        recuperati automaticamente.
+    </div>
+
+
+    <!-- PERMESSI CARTELLE -->
+    <br>
+    <div class="bold-text">4. Accedere alle cartelle protette di un disco proveniente da un altro Windows</div>
+
+    <div class="normal-text">
+        Quando un disco viene collegato a un altro computer, le cartelle
+        come Users (o Utenti) possono essere protette da autorizzazioni
+        associate agli account del sistema precedente.
+        Per i dati di cui si ha diritto di accesso, utilizzare un account
+        amministratore e modificare, se necessario, il proprietario e
+        le autorizzazioni della cartella.
+        <br><br>
+        <b>Passaggio 1 - Aprire le proprietà:</b><br>
+        In Esplora file, fare clic con il tasto destro sulla cartella
+        interessata, ad esempio Users, e selezionare "Proprietà".
+        Aprire la scheda "Sicurezza" e premere "Avanzate".
+    </div>
+
+    <div class="normal-text">
+        <b>Passaggio 2 - Modificare il proprietario:</b><br>
+        Nella finestra delle impostazioni di sicurezza avanzate,
+        individuare la voce "Proprietario" e premere "Cambia".
+        Inserire il nome dell'account Windows attualmente utilizzato,
+        selezionarlo tramite "Controlla nomi" e confermare.
+        <br><br>
+        Se disponibile e appropriato, attivare l'opzione per sostituire
+        il proprietario nei sottocontenitori e negli oggetti. Applicare
+        le modifiche. Su cartelle di grandi dimensioni l'operazione
+        può richiedere tempo.
+    </div>
+
+    <div class="normal-text">
+        <b>Passaggio 3 - Assegnare le autorizzazioni:</b><br>
+        Tornare alle impostazioni di sicurezza avanzate e aggiungere
+        l'account corrente tra le voci autorizzate, se necessario.
+        Assegnare esclusivamente i permessi richiesti, ad esempio
+        "Lettura ed esecuzione", "Visualizzazione contenuto cartella"
+        e "Lettura" per consultare i file.
+        <br><br>
+        Se occorre modificare i file, valutare i permessi di modifica
+        separatamente. Applicare le modifiche e confermare con "OK".
+        L'ereditarietà e le autorizzazioni delle sottocartelle possono
+        richiedere ulteriori verifiche.
+    </div>
+
+    <div class="normal-text">
+        <b>Nota importante:</b><br>
+        Non modificare indiscriminatamente le autorizzazioni dell'intero
+        disco o di cartelle di sistema. Le autorizzazioni NTFS non
+        rimuovono la cifratura: se i file sono protetti con EFS o
+        BitLocker, potrebbe essere necessaria la chiave di recupero,
+        il certificato o la chiave privata corretta. L'acquisizione
+        dei permessi non garantisce quindi l'apertura di ogni file.
+    </div>
+
+
+    <!-- LETTERA UNITÀ RIMOVIBILE -->
+    <br>
+    <div class="bold-text">5. Assegnare una lettera specifica a un'unità rimovibile</div>
+
+    <div class="normal-text">
+        Per mantenere una lettera di unità specifica, ad esempio assegnare
+        sempre J: a un disco esterno o a una chiavetta USB, aprire
+        Gestione disco cercando nel menu Start
+        "Crea e formatta le partizioni del disco rigido".
+    </div>
+
+    <div class="normal-text">
+        <b>Passaggio 1 - Individuare l'unità:</b><br>
+        Nella finestra Gestione disco, identificare il volume corretto
+        verificando capacità, etichetta e tipo di unità. Prestare
+        particolare attenzione a non selezionare un volume di sistema
+        o un'altra unità.
+    </div>
+
+    <div class="normal-text">
+        <b>Passaggio 2 - Aprire la modifica della lettera:</b><br>
+        Fare clic con il tasto destro sul volume desiderato e selezionare
+        "Cambia lettera e percorso unità". Nella finestra successiva,
+        selezionare la lettera attualmente assegnata e premere "Cambia".
+    </div>
+
+    <div class="normal-text">
+        <b>Passaggio 3 - Selezionare la lettera desiderata:</b><br>
+        Selezionare la lettera da assegnare dal menu a discesa,
+        quindi premere "OK". Confermare l'eventuale avviso di Windows
+        soltanto dopo aver verificato che la modifica non interferisca
+        con programmi o collegamenti che utilizzano il volume.
+        <br><br>
+        La lettera scelta deve essere disponibile. La modifica può
+        interrompere percorsi utilizzati da applicazioni o collegamenti.
+        La procedura cambia la lettera del volume selezionato e non
+        modifica i dati presenti al suo interno.
+    </div>
+
+
+    <!-- SCRIPT COPIA -->
+    <script>
+        function CopyCommand(sampleId) {
+            const element = document.getElementById(sampleId);
+            if (!element) return;
+
+            const textToCopy = element.innerText;
+
+            navigator.clipboard.writeText(textToCopy).catch(function () {
+                const textArea = document.createElement("textarea");
+                textArea.value = textToCopy;
+                textArea.style.position = "fixed";
+                textArea.style.opacity = "0";
+                document.body.appendChild(textArea);
+                textArea.select();
+
+                try {
+                    document.execCommand("copy");
+                } catch (err) {
+                    console.error("Impossibile copiare il comando:", err);
+                }
+
+                document.body.removeChild(textArea);
+            });
+        }
+    </script>
+
+</body>
+</html>
