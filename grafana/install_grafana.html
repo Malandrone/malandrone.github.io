@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Malandrone Knowledge Base</title>
+	<link rel="stylesheet" href="styles.css">
+	<link rel="icon" href="https://avatars.githubusercontent.com/u/58426936?s=60" type="image/png">
+</head>
+<body>
+	<h1 id="page-title">GRAFANA MANAGEMENT</h1>
+
+	<br>
+    <div class="bold-text">1. Aggiornamento del sistema e installazione delle dipendenze</div>
+
+    <div class="normal-text">
+        Prima di installare Grafana, aggiorna l'elenco dei pacchetti disponibili e installa
+        gli strumenti necessari per aggiungere il repository ufficiale.
+        <br><br>
+        <b>apt-transport-https</b>: consente ad APT di utilizzare repository HTTPS
+        (sui sistemi moderni la funzionalità è generalmente già integrata).
+        <br>
+        <b>wget</b>: scarica file da Internet.
+        <br>
+        <b>gnupg</b>: fornisce strumenti per la gestione delle chiavi crittografiche.
+    </div>
+
+    <div class="container">
+        <div class="sample" id="sample1">sudo apt-get update</div>
+        <button onclick="CopyCommand('sample1')">Copy</button>
+    </div>
+
+    <div class="normal-text">
+        Aggiorna l'elenco dei pacchetti disponibili nei repository configurati.
+    </div>
+
+    <div class="container">
+        <div class="sample" id="sample2">sudo apt-get install -y apt-transport-https wget gnupg</div>
+        <button onclick="CopyCommand('sample2')">Copy</button>
+    </div>
+
+    <br>
+    <div class="bold-text">2. Creazione della directory per le chiavi GPG</div>
+
+    <div class="normal-text">
+        Crea la directory <b>/etc/apt/keyrings</b>, destinata a contenere le chiavi
+        utilizzate per verificare l'autenticità dei pacchetti provenienti dai repository.
+        L'opzione <b>-p</b> permette di creare la directory anche se quella richiesta
+        esiste già, senza generare un errore.
+    </div>
+
+    <div class="container">
+        <div class="sample" id="sample3">sudo mkdir -p /etc/apt/keyrings</div>
+        <button onclick="CopyCommand('sample3')">Copy</button>
+    </div>
+
+    <br>
+    <div class="bold-text">3. Download della chiave GPG ufficiale di Grafana</div>
+
+    <div class="normal-text">
+        Scarica la chiave pubblica GPG ufficiale di Grafana e salvala nel file
+        <b>/etc/apt/keyrings/grafana.asc</b>.
+        Questa chiave permette ad APT di verificare la firma dei pacchetti del repository.
+    </div>
+
+    <div class="container">
+        <div class="sample" id="sample4">sudo wget -O /etc/apt/keyrings/grafana.asc https://apt.grafana.com/gpg-full.key</div>
+        <button onclick="CopyCommand('sample4')">Copy</button>
+    </div>
+
+    <div class="normal-text">
+        Imposta i permessi di lettura per tutti gli utenti e di scrittura esclusivamente
+        per il proprietario, normalmente root. In questo modo APT può leggere la chiave.
+    </div>
+
+    <div class="container">
+        <div class="sample" id="sample5">sudo chmod 644 /etc/apt/keyrings/grafana.asc</div>
+        <button onclick="CopyCommand('sample5')">Copy</button>
+    </div>
+
+    <br>
+    <div class="bold-text">4. Aggiunta del repository ufficiale Stable</div>
+
+    <div class="normal-text">
+        Registra il repository stabile di Grafana nella configurazione di APT.
+        Il parametro <b>signed-by</b> indica quale chiave utilizzare per verificare
+        i pacchetti provenienti da questo repository.
+        <br><br>
+        Il comando <b>tee</b> scrive la configurazione nel file
+        <b>/etc/apt/sources.list.d/grafana.list</b>.
+        Il simbolo <b>|</b> passa il testo generato da <b>echo</b> a <b>tee</b>.
+    </div>
+
+    <div class="container">
+        <div class="sample" id="sample6">echo "deb [signed-by=/etc/apt/keyrings/grafana.asc] https://apt.grafana.com stable main" | sudo tee /etc/apt/sources.list.d/grafana.list</div>
+        <button onclick="CopyCommand('sample6')">Copy</button>
+    </div>
+
+    <br>
+    <div class="bold-text">5. Aggiornamento dell'elenco dei pacchetti</div>
+
+    <div class="normal-text">
+        Aggiorna nuovamente l'elenco dei pacchetti per includere quelli disponibili
+        nel repository Grafana appena aggiunto.
+        Questo passaggio è necessario prima di installare Grafana tramite APT.
+    </div>
+
+    <div class="container">
+        <div class="sample" id="sample7">sudo apt-get update</div>
+        <button onclick="CopyCommand('sample7')">Copy</button>
+    </div>
+
+    <br>
+    <div class="bold-text">6. Installazione di Grafana OSS</div>
+
+    <div class="normal-text">
+        Installa <b>Grafana OSS (Open Source Software)</b>, la versione open source
+        della piattaforma per la visualizzazione e il monitoraggio dei dati.
+        L'opzione <b>-y</b> conferma automaticamente le richieste di installazione
+        presentate da APT.
+    </div>
+
+    <div class="container">
+        <div class="sample" id="sample8">sudo apt-get install -y grafana</div>
+        <button onclick="CopyCommand('sample8')">Copy</button>
+    </div>
+
+    <br>
+    <div class="bold-text">7. Avvio del servizio Grafana</div>
+
+    <div class="normal-text">
+        Avvia il servizio <b>grafana-server</b> senza dover riavviare il sistema.
+        Il comando avvia Grafana immediatamente, ma da solo non configura l'avvio
+        automatico al successivo riavvio del computer.
+    </div>
+
+    <div class="container">
+        <div class="sample" id="sample9">sudo systemctl start grafana-server</div>
+        <button onclick="CopyCommand('sample9')">Copy</button>
+    </div>
+
+    <br>
+    <div class="bold-text">8. Abilitazione dell'avvio automatico</div>
+
+    <div class="normal-text">
+        Configura systemd affinché il servizio Grafana venga avviato automaticamente
+        all'accensione del sistema.
+        <br><br>
+        <b>Nota:</b> abilitare un servizio non significa necessariamente avviarlo
+        nell'immediato. Per questo motivo sono stati eseguiti separatamente
+        i comandi di avvio e di abilitazione.
+    </div>
+
+    <div class="container">
+        <div class="sample" id="sample10">sudo systemctl enable grafana-server</div>
+        <button onclick="CopyCommand('sample10')">Copy</button>
+    </div>
+
+    <br>
+    <div class="bold-text">9. Verifica dello stato del servizio</div>
+
+    <div class="normal-text">
+        Controlla che il servizio sia in esecuzione e visualizza le informazioni
+        fornite da systemd.
+        <br><br>
+        Se tutto funziona correttamente, lo stato dovrebbe indicare
+        <b>Active: active (running)</b>.
+        <br><br>
+        Per uscire dalla schermata di stato, premi il tasto <b>q</b>.
+        Se il servizio non è attivo, controlla i messaggi di errore mostrati
+        oppure consulta i log con journalctl.
+    </div>
+
+    <div class="container">
+        <div class="sample" id="sample11">sudo systemctl status grafana-server</div>
+        <button onclick="CopyCommand('sample11')">Copy</button>
+    </div>
+
+    <br>
+    <div class="bold-text">10. Accesso all'interfaccia web di Grafana</div>
+
+    <div class="normal-text">
+        Dopo aver avviato il servizio, apri un browser sulla stessa macchina
+        e visita il seguente indirizzo:
+        <br><br>
+        <b>http://localhost:3000</b>
+        <br><br>
+        Se accedi da un altro computer, sostituisci <b>localhost</b> con l'indirizzo
+        IP del server su cui è installato Grafana, ad esempio
+        <b>http://192.168.1.100:3000</b>, adattandolo al tuo ambiente.
+        In questo caso, verifica anche le regole del firewall e che Grafana sia
+        raggiungibile dalla rete.
+    </div>
+
+    <br>
+    <div class="bold-text">11. Credenziali iniziali</div>
+
+    <div class="normal-text">
+        Al primo accesso, le credenziali predefinite sono generalmente:
+        <br><br>
+        <b>Username:</b> admin
+        <br>
+        <b>Password:</b> admin
+        <br><br>
+        Al primo login Grafana normalmente richiede di modificare la password.
+        Imposta una password robusta e non lasciare le credenziali predefinite.
+        Se l'installazione non è nuova o la password è già stata modificata,
+        le credenziali potrebbero essere differenti.
+    </div>
+
+    <br>
+    <div class="bold-text">12. Comandi utili per la gestione del servizio</div>
+
+    <div class="normal-text">
+        Per arrestare temporaneamente Grafana:
+    </div>
+
+    <div class="container">
+        <div class="sample" id="sample12">sudo systemctl stop grafana-server</div>
+        <button onclick="CopyCommand('sample12')">Copy</button>
+    </div>
+
+    <div class="normal-text">
+        Per riavviare Grafana, ad esempio dopo una modifica alla configurazione:
+    </div>
+
+    <div class="container">
+        <div class="sample" id="sample13">sudo systemctl restart grafana-server</div>
+        <button onclick="CopyCommand('sample13')">Copy</button>
+    </div>
+
+    <div class="normal-text">
+        Per visualizzare gli ultimi messaggi di log del servizio:
+    </div>
+
+    <div class="container">
+        <div class="sample" id="sample14">sudo journalctl -u grafana-server -n 50 --no-pager</div>
+        <button onclick="CopyCommand('sample14')">Copy</button>
+    </div>
+
+    <div class="normal-text">
+        Per seguire i log in tempo reale:
+    </div>
+
+    <div class="container">
+        <div class="sample" id="sample15">sudo journalctl -u grafana-server -f</div>
+        <button onclick="CopyCommand('sample15')">Copy</button>
+    </div>
+	<script>	
+		function CopyCommand(sampleId) {
+			const textToCopy = document.getElementById(sampleId).innerText;
+			navigator.clipboard.writeText(textToCopy).then(function () {			
+			}).catch(function (err) {
+			});
+		}
+    </script>
+
+</body>
+</html>
