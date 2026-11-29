@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="it">
 <head>
     <meta charset="UTF-8">
@@ -12,83 +11,110 @@
 <body>
 
     <h1 id="page-title">WINDOWS SERVER MANAGEMENT</h1>
-
-    <br>
-    <div class="bold-text">Impostazione colore finestre da registro di sistema</div>
+	
 	<br>
-    <div class="bold-text">1 - Aprire l'Editor del Registro di Sistema</div>
-
-    <div class="normal-text">
-        Premi la combinazione di tasti <b>Win + R</b>, digita <b>regedit</b> e premi Invio per aprire l'Editor del Registro di Sistema.
-        Conferma l'eventuale richiesta del Controllo dell'Account Utente (UAC).
-    </div>
+    <div class="bold-text">Attivare il Tema Scuro di Windows tramite Registro di Sistema</div>
 
     <br>
-    <div class="bold-text">2 - Raggiungere la chiave di registro relativa allo sfondo</div>
+    <div class="bold-text">1. Avviare l'Editor del Registro di Sistema</div>
 
     <div class="normal-text">
-        Nell'Editor del Registro di Sistema, naviga fino alla seguente chiave:
+        Aprire la barra di ricerca di Windows (Cortana) e digitare il comando
+        <b>regedit</b> (senza virgolette).
+        Avviare quindi l'applicazione Editor del Registro di Sistema.
     </div>
 
     <div class="container">
-        <div class="sample" id="sample1">HKEY_CURRENT_USER\Control Panel\Desktop</div>
+        <div class="sample" id="sample1">regedit</div>
         <button onclick="CopyCommand('sample1')">Copy</button>
     </div>
 
+    <br>
+    <div class="bold-text">2. Raggiungere la chiave Personalize in HKEY_LOCAL_MACHINE</div>
+
     <div class="normal-text">
-        Questa chiave contiene diverse impostazioni relative al desktop dell'utente corrente, tra cui quelle utilizzate per determinare la modalità di visualizzazione dello sfondo.
+        Nell'Editor del Registro di Sistema, navigare fino al seguente percorso:
+    </div>
+
+    <div class="container">
+        <div class="sample" id="sample2">HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Themes\Personalize</div>
+        <button onclick="CopyCommand('sample2')">Copy</button>
+    </div>
+
+    <div class="normal-text">
+        <b>Nota:</b> Se la chiave <b>Personalize</b> non è presente, sarà necessario crearla manualmente.
+        Per farlo, selezionare la chiave <b>Themes</b>, cliccare con il tasto destro e scegliere
+        <b>Nuovo &gt; Chiave</b>. Assegnare alla nuova chiave il nome <b>Personalize</b>.
     </div>
 
     <br>
-    <div class="bold-text">3 - Configurare la modalità di visualizzazione dello sfondo (WallpaperStyle)</div>
+    <div class="bold-text">3. Creare la DWORD AppsUseLightTheme</div>
 
     <div class="normal-text">
-        Nel pannello di destra, individua la voce <b>WallpaperStyle</b>.
-        Fai doppio clic sulla voce e modifica il valore numerico in base alla modalità di visualizzazione desiderata:
-        <br><br>
-        <b>Valori disponibili:</b>
-        <ul>
-            <li><b>0</b> = Centrato (Center)</li>
-            <li><b>2</b> = Allungato (Stretch)</li>
-            <li><b>6</b> = Riempito (Fill)</li>
-            <li><b>10</b> = Adatta (Fit)</li>
-            <li><b>22</b> = Esteso (Span)</li>
-        </ul>
-        Se la voce non è presente, puoi crearla tramite clic destro nel pannello di destra:
-        Nuovo → Valore stringa (REG_SZ), assegnandole il nome <b>WallpaperStyle</b>.
+        Selezionare la chiave <b>Personalize</b>, cliccare con il tasto destro nel pannello di destra
+        e scegliere <b>Nuovo &gt; Valore DWORD (32 bit)</b>.
+        Denominare il nuovo valore:
+    </div>
+
+    <div class="container">
+        <div class="sample" id="sample3">AppsUseLightTheme</div>
+        <button onclick="CopyCommand('sample3')">Copy</button>
+    </div>
+
+    <div class="normal-text">
+        Fare doppio clic sulla DWORD appena creata e impostare il campo
+        <b>Dati valore</b> a <b>0</b> (lasciando la base esadecimale).
+        Questo valore consente di attivare il tema scuro per le applicazioni supportate.
     </div>
 
     <br>
-    <div class="bold-text">4 - Configurare la ripetizione dello sfondo (TileWallpaper)</div>
+    <div class="bold-text">4. Ripetere la procedura in HKEY_CURRENT_USER</div>
 
     <div class="normal-text">
-        Sempre nella chiave <b>HKEY_CURRENT_USER\Control Panel\Desktop</b>, individua la voce <b>TileWallpaper</b>.
-        Questa impostazione determina se l'immagine dello sfondo deve essere ripetuta a mosaico.
-        <br><br>
-        Imposta il valore desiderato:
-        <ul>
-            <li><b>0</b> = Nessuna ripetizione (nessun mosaico)</li>
-            <li><b>1</b> = Ripetizione dell'immagine (mosaico)</li>
-        </ul>
-        Per evitare la ripetizione dello sfondo, imposta il valore a <b>0</b>.
-        Se la voce non esiste, creala come valore stringa (REG_SZ) con il nome <b>TileWallpaper</b>.
+        Per applicare la modifica anche al profilo dell'utente corrente, raggiungere il seguente percorso:
+    </div>
+
+    <div class="container">
+        <div class="sample" id="sample5">HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Themes\Personalize</div>
+        <button onclick="CopyCommand('sample5')">Copy</button>
+    </div>
+
+    <div class="normal-text">
+        Anche in questo caso, se la chiave <b>Personalize</b> non esiste, crearla selezionando
+        <b>Themes &gt; Nuovo &gt; Chiave</b> e assegnandole il nome <b>Personalize</b>.
+        Successivamente, creare una nuova DWORD (32 bit) denominata:
+    </div>
+
+    <div class="container">
+        <div class="sample" id="sample6">AppsUseLightTheme</div>
+        <button onclick="CopyCommand('sample6')">Copy</button>
+    </div>
+
+    <div class="normal-text">
+        Impostare anche questa DWORD al valore <b>0</b>, in modo da attivare il tema scuro
+        per il profilo dell'utente corrente.
     </div>
 
     <br>
-    <div class="bold-text">5 - Applicare le modifiche riavviando Esplora risorse</div>
+    <div class="bold-text">5. Applicare le modifiche</div>
 
     <div class="normal-text">
-        Dopo aver modificato i valori del registro, è necessario aggiornare la sessione desktop affinché le nuove impostazioni vengano applicate.
-        Puoi farlo riavviando il processo Windows Explorer, senza dover necessariamente riavviare il computer.
-        <br><br>
-        Segui questi passaggi:
-        <ol>
-            <li>Premi <b>Ctrl + Shift + Esc</b> per aprire Gestione attività (Task Manager).</li>
-            <li>Individua il processo <b>Windows Explorer (Esplora risorse)</b>.</li>
-            <li>Fai clic con il tasto destro sul processo.</li>
-            <li>Seleziona <b>Riavvia</b>.</li>
-        </ol>
-        In alternativa, puoi riavviare il computer per applicare le modifiche.
+        Una volta completate le modifiche in entrambi i percorsi del Registro di Sistema,
+        effettuare il <b>logout</b> (disconnessione) dall'account Windows e successivamente
+        eseguire nuovamente il login.
+        Il tema scuro dovrebbe essere applicato alle applicazioni e alle interfacce di Windows
+        che supportano questa impostazione, tra cui il menu Impostazioni e, nelle versioni compatibili,
+        Microsoft Store.
+    </div>
+
+    <br>
+    <div class="bold-text">6. Ripristinare il tema chiaro</div>
+
+    <div class="normal-text">
+        Per ripristinare il tema chiaro, è sufficiente modificare entrambe le DWORD
+        <b>AppsUseLightTheme</b>, presenti nei percorsi HKEY_LOCAL_MACHINE e
+        HKEY_CURRENT_USER, impostando il rispettivo valore a <b>1</b>.
+        Anche in questo caso sarà necessario effettuare il logout e il successivo login.
     </div>
 
     <script>
@@ -97,6 +123,7 @@
 
             navigator.clipboard.writeText(textToCopy).then(function () {
             }).catch(function (err) {
+                console.error('Errore durante la copia:', err);
             });
         }
     </script>
