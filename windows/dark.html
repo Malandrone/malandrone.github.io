@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Malandrone Knowledge Base</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="https://avatars.githubusercontent.com/u/58426936?s=60" type="image/png">
+</head>
+
+<body>
+
+    <h1 id="page-title">WINDOWS SERVER MANAGEMENT</h1>
+
+    <br>
+    <div class="bold-text">Impostazione colore finestre da registro di sistema</div>
+	<br>
+    <div class="bold-text">1 - Aprire l'Editor del Registro di Sistema</div>
+
+    <div class="normal-text">
+        Premi la combinazione di tasti <b>Win + R</b>, digita <b>regedit</b> e premi Invio per aprire l'Editor del Registro di Sistema.
+        Conferma l'eventuale richiesta del Controllo dell'Account Utente (UAC).
+    </div>
+
+    <br>
+    <div class="bold-text">2 - Raggiungere la chiave di registro relativa allo sfondo</div>
+
+    <div class="normal-text">
+        Nell'Editor del Registro di Sistema, naviga fino alla seguente chiave:
+    </div>
+
+    <div class="container">
+        <div class="sample" id="sample1">HKEY_CURRENT_USER\Control Panel\Desktop</div>
+        <button onclick="CopyCommand('sample1')">Copy</button>
+    </div>
+
+    <div class="normal-text">
+        Questa chiave contiene diverse impostazioni relative al desktop dell'utente corrente, tra cui quelle utilizzate per determinare la modalità di visualizzazione dello sfondo.
+    </div>
+
+    <br>
+    <div class="bold-text">3 - Configurare la modalità di visualizzazione dello sfondo (WallpaperStyle)</div>
+
+    <div class="normal-text">
+        Nel pannello di destra, individua la voce <b>WallpaperStyle</b>.
+        Fai doppio clic sulla voce e modifica il valore numerico in base alla modalità di visualizzazione desiderata:
+        <br><br>
+        <b>Valori disponibili:</b>
+        <ul>
+            <li><b>0</b> = Centrato (Center)</li>
+            <li><b>2</b> = Allungato (Stretch)</li>
+            <li><b>6</b> = Riempito (Fill)</li>
+            <li><b>10</b> = Adatta (Fit)</li>
+            <li><b>22</b> = Esteso (Span)</li>
+        </ul>
+        Se la voce non è presente, puoi crearla tramite clic destro nel pannello di destra:
+        Nuovo → Valore stringa (REG_SZ), assegnandole il nome <b>WallpaperStyle</b>.
+    </div>
+
+    <br>
+    <div class="bold-text">4 - Configurare la ripetizione dello sfondo (TileWallpaper)</div>
+
+    <div class="normal-text">
+        Sempre nella chiave <b>HKEY_CURRENT_USER\Control Panel\Desktop</b>, individua la voce <b>TileWallpaper</b>.
+        Questa impostazione determina se l'immagine dello sfondo deve essere ripetuta a mosaico.
+        <br><br>
+        Imposta il valore desiderato:
+        <ul>
+            <li><b>0</b> = Nessuna ripetizione (nessun mosaico)</li>
+            <li><b>1</b> = Ripetizione dell'immagine (mosaico)</li>
+        </ul>
+        Per evitare la ripetizione dello sfondo, imposta il valore a <b>0</b>.
+        Se la voce non esiste, creala come valore stringa (REG_SZ) con il nome <b>TileWallpaper</b>.
+    </div>
+
+    <br>
+    <div class="bold-text">5 - Applicare le modifiche riavviando Esplora risorse</div>
+
+    <div class="normal-text">
+        Dopo aver modificato i valori del registro, è necessario aggiornare la sessione desktop affinché le nuove impostazioni vengano applicate.
+        Puoi farlo riavviando il processo Windows Explorer, senza dover necessariamente riavviare il computer.
+        <br><br>
+        Segui questi passaggi:
+        <ol>
+            <li>Premi <b>Ctrl + Shift + Esc</b> per aprire Gestione attività (Task Manager).</li>
+            <li>Individua il processo <b>Windows Explorer (Esplora risorse)</b>.</li>
+            <li>Fai clic con il tasto destro sul processo.</li>
+            <li>Seleziona <b>Riavvia</b>.</li>
+        </ol>
+        In alternativa, puoi riavviare il computer per applicare le modifiche.
+    </div>
+
+    <script>
+        function CopyCommand(sampleId) {
+            const textToCopy = document.getElementById(sampleId).innerText;
+
+            navigator.clipboard.writeText(textToCopy).then(function () {
+            }).catch(function (err) {
+            });
+        }
+    </script>
+
+</body>
+</html>
